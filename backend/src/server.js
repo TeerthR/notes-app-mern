@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 import express from "express"
 import notesRoutes from "./routes/notesRoutes.js"
 
@@ -9,4 +11,4 @@ app.listen(5001, ()=>{
 
 app.use("/api/notes", notesRoutes);
 
-// mongodb+srv://teerthrupareliya_db_user:teerth73@cluster0.7mp4s57.mongodb.net/?appName=Cluster0
+console.log(process.env.MONGO_URI);
