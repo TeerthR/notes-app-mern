@@ -1,14 +1,18 @@
-import 'dotenv/config';
+import "dotenv/config"
 
 import express from "express"
+import * as db from "./config/db.js";
 import notesRoutes from "./routes/notesRoutes.js"
 
 const app = express();
 
-app.listen(5001, ()=>{
-    console.log("Server started on PORT: 5001")
-})
+db.connectDB();
 
+app.use(express.json);
 app.use("/api/notes", notesRoutes);
 
-console.log(process.env.MONGO_URI);
+const PORT = process.env.PORT || 5001;
+
+app.listen(PORT, ()=>{
+    console.log("Server started")
+})
